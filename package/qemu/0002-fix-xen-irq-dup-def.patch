@@ -1,0 +1,14 @@
+diff --git a/include/hw/xen/xen_native.h b/include/hw/xen/xen_native.h
+index 5caf91a61..017af7be2 100644
+--- a/include/hw/xen/xen_native.h
++++ b/include/hw/xen/xen_native.h
+@@ -38,7 +38,9 @@ typedef xc_interface xendevicemodel_handle;
+ #else /* CONFIG_XEN_CTRL_INTERFACE_VERSION >= 40900 */
+ 
+ #undef XC_WANT_COMPAT_DEVICEMODEL_API
++#define xendevicemodel_set_irq_level qemu_xendevicemodel_set_irq_level
+ #include <xendevicemodel.h>
++#undef xendevicemodel_set_irq_level
+ 
+ #endif
+ 
